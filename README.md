@@ -1,58 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Geli — Gestión de Ligas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web construida con **Laravel 13**, **PHP**, **Vite** y **Tailwind CSS**, estructurada desde el inicio en dos secciones separadas: una **zona pública** y un **panel administrativo**.
 
-## About Laravel
+## Arquitectura del proyecto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+El proyecto separa de forma independiente las vistas, parciales y rutas de cada área:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Rutas (`routes/web.php`):**
+  * Zona pública bajo el prefijo `/` y nombres `public.*` (por ejemplo, `public.home`).
+  * Zona administrativa bajo el prefijo `/admin` y nombres `admin.*` (por ejemplo, `admin.dashboard`).
+* **Layouts (`resources/views/layouts/`):**
+  * `public.blade.php`: estructura base para la vista pública.
+  * `admin.blade.php`: estructura base para el panel administrativo.
+* **Parciales (`resources/views/partials/`):**
+  * `partials/public/`: navegación (`navbar.blade.php`) y pie de página (`footer.blade.php`) públicos.
+  * `partials/admin/`: barra lateral (`sidebar.blade.php`) y barra superior (`navbar.blade.php`) administrativas.
+* **Vistas (`resources/views/`):**
+  * `public/home.blade.php` y `admin/dashboard.blade.php`.
+* **Estilos y compilación:** clases utilitarias de **Tailwind CSS** cargadas mediante `@vite(['resources/css/app.css', 'resources/js/app.js'])`, sin plantillas externas acopladas.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Requisitos previos
 
-## Learning Laravel
+* PHP (compatible con Laravel 13) y Composer
+* Node.js y npm
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalación y puesta en marcha local
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Instalar dependencias de PHP y Node:**
+   ```bash
+   composer install
+   npm install
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Configurar el entorno:
 
-## Agentic Development
+1. **Copia .env.example a .env si aún no existe**
+    
+2. **Generar la clave de aplicación:**
+    ```bash
+    php artisan key:generate
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. **Compilar / servir activos con Vite:**
+    Para desarrollo en vivo (mantén esta terminal activa):
 
-```bash
-composer require laravel/boost --dev
+    ```bash
+    npm run dev
+    
+    O para generar el build estático (public/build/manifest.json):
+    ```bash
+    npm run build
 
-php artisan boost:install
-```
+3. **Levantar el servidor de Laravel:**
+    ```bash
+    php artisan serve
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Rutas de verificación**
+    Sitio público: http://127.0.0.1:8000/
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    Panel administrativo: http://127.0.0.1:8000/admin
